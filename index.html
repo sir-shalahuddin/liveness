@@ -4,30 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>eKYC - Liveness & Face Recognition</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #14b8a6; /* Teal 500 */
-            --primary-dark: #0f766e;
-            --error: #ef4444; /* Red 500 */
-            --success: #10b981; /* Emerald 500 */
-            --warning: #f59e0b; /* Amber 500 */
-            --bg-color: #0f172a; /* Slate 900 */
-            --surface: #1e293b; /* Slate 800 */
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
+            --primary: #6366f1; /* Indigo 500 */
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --error: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg-color: #030712; /* Gray 950 */
+            --surface: rgba(17, 24, 39, 0.7); /* Gray 900 transparent */
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.1);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: 'Outfit', sans-serif;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
-            background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1), transparent 25%);
             color: var(--text-primary);
             min-height: 100vh;
             display: flex;
@@ -35,39 +39,159 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow: hidden;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 30px;
+            z-index: 10;
         }
 
         .header h1 {
-            font-size: 1.5rem;
+            font-size: 1.75rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #4ade80, #3b82f6);
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
+            letter-spacing: -0.02em;
         }
 
         .header p {
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             max-width: 320px;
             margin: 0 auto;
         }
 
+        /* Preparation & Result Screens (Glassmorphism) */
+        .glass-panel {
+            background: var(--surface);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .glass-panel h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .glass-panel p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .warning-box {
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning-box::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: var(--warning);
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #fcd34d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-primary:hover::after {
+            left: 150%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 16px 32px;
+            border-radius: 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* WebRTC Scanner Area */
         .scanner-container {
             position: relative;
             width: 100%;
             max-width: 420px;
-            aspect-ratio: 3/4; /* Menggunakan rasio responsif 3:4 yang umum pada kamera smartphone */
-            max-height: 75vh;  /* Mencegah tumpah ke luar layar di HP kecil */
-            border-radius: 28px;
+            aspect-ratio: 3/4;
+            max-height: 75vh;
+            border-radius: 32px;
             overflow: hidden;
             background: #000;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.05);
+            z-index: 10;
         }
 
         .scanner-container video {
@@ -90,35 +214,178 @@
             top: 45%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 55%; /* Persentase responsif agar tidak memaksa face guide resolusi tetap yang menyebabkan zoom berlebihan */
-            aspect-ratio: 2.6/3.6;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; 
-            border: 3px dashed rgba(255,255,255,0.4);
-            box-shadow: 0 0 0 4000px rgba(15, 23, 42, 0.85); /* Overlay gelap */
+            width: 60%;
+            aspect-ratio: 3/4;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 0 4000px rgba(3, 7, 18, 0.85); /* Deep dark overlay */
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        
+        .face-guide::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.2), transparent);
+            animation: scanline 3s infinite linear;
+            display: none;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .face-guide.scanning::after {
+            display: block;
         }
 
         .face-guide::before {
             content: '';
             position: absolute;
-            top: -3px; left: -3px; right: -3px; bottom: -3px;
+            inset: -2px;
             border-radius: inherit;
-            box-shadow: inset 0 0 25px rgba(0,0,0,0.4);
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.5), transparent, rgba(255,255,255,0.5));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.7;
+            transition: all 0.4s;
         }
 
         .face-guide.ok {
-            border-color: var(--success);
-            border-style: solid;
-            box-shadow: 0 0 35px rgba(16, 185, 129, 0.25), 0 0 0 4000px rgba(15, 23, 42, 0.85);
-            transform: translate(-50%, -50%) scale(1.02);
+            border-color: transparent;
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.2), 0 0 0 4000px rgba(3, 7, 18, 0.85);
+            transform: translate(-50%, -50%) scale(1.03);
+        }
+        
+        .face-guide.ok::before {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            opacity: 1;
         }
 
         .face-guide.error {
-            border-color: var(--error);
+            border-color: transparent;
+        }
+        .face-guide.error::before {
+            background: linear-gradient(135deg, var(--error), #f87171);
+            opacity: 1;
         }
 
         .face-guide.warning {
-            border-color: var(--warning);
+            border-color: transparent;
+        }
+        .face-guide.warning::before {
+            background: linear-gradient(135deg, var(--warning), #fbbf24);
+            opacity: 1;
+        }
+
+        /* Instruction Box */
+        .instruction-wrapper {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 20;
+            padding: 0 20px;
+        }
+
+        .instruction-box {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 16px 24px;
+            border-radius: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-align: center;
+            width: auto;
+            max-width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .instruction-box.ok { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); }
+        .instruction-box.error { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); }
+        .instruction-box.warning { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.3); }
+
+        .instruction-box .icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Dynamic Result Screen */
+        .result-canvas-wrapper {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 30px;
+            position: relative;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--success), #34d399);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+        }
+        
+        .result-canvas-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.8), transparent);
+            animation: rotate 2s linear infinite;
+        }
+        
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-canvas-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            z-index: 2;
+        }
+
+        #result-canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            border-top-color: currentColor;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .status-icon svg {
+            width: 100%;
+            height: 100%;
         }
 
         .flash {
@@ -131,161 +398,12 @@
         }
 
         .flash.active {
-            animation: flashAnimation 0.6s ease-out;
+            animation: flashAnimation 0.8s ease-out forwards;
         }
 
         @keyframes flashAnimation {
             0% { opacity: 1; }
             100% { opacity: 0; }
-        }
-
-        .instruction-wrapper {
-            position: absolute;
-            bottom: 40px;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            z-index: 20;
-        }
-
-        .instruction-box {
-            background: rgba(30, 41, 59, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-weight: 500;
-            font-size: 0.95rem;
-            text-align: center;
-            max-width: 85%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .instruction-box .icon {
-            width: 22px;
-            height: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Result Screen */
-        .result-screen {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 40px 30px;
-            border-radius: 32px;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.05);
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .result-screen h2 {
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-            color: var(--success);
-        }
-
-        .result-screen p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 24px;
-        }
-
-        .result-canvas-wrapper {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid var(--success);
-            margin-bottom: 30px;
-            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.25);
-            background: #000;
-        }
-
-        #result-canvas {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* Karena gambar sudah di-flip via context saat draw, tak perlu flip di sini */
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 16px 32px;
-            border-radius: 16px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            width: 100%;
-            box-shadow: 0 10px 20px rgba(20, 184, 166, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px rgba(20, 184, 166, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-secondary);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 16px 32px;
-            border-radius: 16px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            width: 100%;
-            margin-top: 12px;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.05);
-            color: white;
-        }
-
-        .hidden { display: none !important; }
-
-        /* Loader */
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2.5px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
-            border-top-color: #fff;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .status-icon svg {
-            width: 100%;
-            height: 100%;
         }
     </style>
 </head>
@@ -297,20 +415,20 @@
     </div>
 
     <!-- Preparation Area -->
-    <div class="result-screen" id="prep-screen" style="display: flex; margin-top: 10vh;">
+    <div class="glass-panel" id="prep-screen" style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 5vh;">
         <h2>Persiapan Liveness</h2>
-        <p style="margin-bottom: 15px;">Sistem akan memvalidasi pantulan cahaya 3D optik pada wajah Anda untuk keamanan tingkat tinggi.</p>
+        <p>Sistem akan memvalidasi pantulan cahaya 3D optik pada wajah Anda untuk keamanan tingkat tinggi.</p>
         
-        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); padding: 15px; border-radius: 12px; margin-bottom: 25px; text-align: left;">
-            <p style="margin: 0; color: #fcd34d; font-size: 0.95rem; line-height: 1.5;">
+        <div class="warning-box">
+            <p>
                 <strong>⚠️ WAJIB DILAKUKAN SEKARANG:</strong><br><br>
                 Geser Pengaturan HP/Laptop Anda dan naikkan <strong>Kecerahan Layar (Brightness)</strong> menjadi <strong>MAKSIMAL / Penuh</strong> agar sensor optik kami tidak gagal membaca wajah Anda.<br><br>
                 Pastikan juga Anda tidak menggunakan kaca mata hitam.
             </p>
         </div>
         
-        <button class="btn-primary" id="btn-start" style="margin-bottom: 10px;">Gass! Kecerahan Sudah Maksimal</button>
-        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 0;">Layar dijamin tidak akan meredup selama proses verifikasi berjalan.</p>
+        <button class="btn-primary" id="btn-start">Gass! Kecerahan Sudah Maksimal</button>
+        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 0; margin-top: 15px;">Layar dijamin tidak akan meredup selama proses verifikasi berjalan.</p>
     </div>
 
     <!-- Scanner Area -->
@@ -334,12 +452,14 @@
     <canvas id="helperCanvas" class="hidden"></canvas>
 
     <!-- Result Area -->
-    <div class="result-screen" id="result-screen">
+    <div class="glass-panel" id="result-screen" style="display: none; flex-direction: column; align-items: center; justify-content: center; margin-top: 5vh;">
         <h2>Verifikasi Selesai</h2>
         <p>Wajah Anda berhasil direkam untuk proses eKYC.</p>
         
         <div class="result-canvas-wrapper">
-            <canvas id="result-canvas"></canvas>
+            <div class="result-canvas-inner">
+                <canvas id="result-canvas"></canvas>
+            </div>
         </div>
         
         <button class="btn-primary" onclick="alert('Data siap dikirim ke server!')">Kirim Data</button>
@@ -407,10 +527,11 @@
 
         function setUI(text, status) {
              instructionText.innerText = text;
+             instructionBox.className = "instruction-box " + (status === "loading" ? "" : status);
              if (status === "loading") {
                  iconContainer.innerHTML = Icons.spinner;
                  iconContainer.style.color = "inherit";
-                 faceGuide.className = "face-guide";
+                 faceGuide.className = "face-guide scanning";
              } else if (status === "ok") {
                  iconContainer.innerHTML = Icons.success;
                  iconContainer.style.color = "var(--success)";
