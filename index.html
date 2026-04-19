@@ -62,7 +62,8 @@
             position: relative;
             width: 100%;
             max-width: 420px;
-            height: 600px;
+            aspect-ratio: 3/4; /* Menggunakan rasio responsif 3:4 yang umum pada kamera smartphone */
+            max-height: 75vh;  /* Mencegah tumpah ke luar layar di HP kecil */
             border-radius: 28px;
             overflow: hidden;
             background: #000;
@@ -89,9 +90,9 @@
             top: 45%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 260px;
-            height: 360px;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* Menyerupai bentuk wajah natural */
+            width: 55%; /* Persentase responsif agar tidak memaksa face guide resolusi tetap yang menyebabkan zoom berlebihan */
+            aspect-ratio: 2.6/3.6;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; 
             border: 3px dashed rgba(255,255,255,0.4);
             box-shadow: 0 0 0 4000px rgba(15, 23, 42, 0.85); /* Overlay gelap */
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -451,11 +452,9 @@
 
         function startCamera() {
             setUI("Meminta akses kamera...", "loading");
-            // Menggunakan ideal resolution agar responsif di mobile & desktop
+            // Menghapus constraint resolusi yang rigid agar HP bisa menggunakan native FOV yang lebar (tidak men-zoom)
             navigator.mediaDevices.getUserMedia({ 
                 video: { 
-                    width: { ideal: 720 },
-                    height: { ideal: 1280 },
                     facingMode: "user" 
                 } 
             })
